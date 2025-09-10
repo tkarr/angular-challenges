@@ -1,10 +1,11 @@
 import { Injectable, signal } from '@angular/core';
 import { Student } from '../model/student.model';
+import { CardStore } from './card.store';
 
 @Injectable({
   providedIn: 'root',
 })
-export class StudentStore {
+export class StudentStore implements CardStore {
   public students = signal<Student[]>([]);
 
   addAll(students: Student[]) {
